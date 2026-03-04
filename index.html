@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrevistat.ai - Prepara la teva carrera</title>
+    <!-- Font Awesome per icones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 2rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Pantalles */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Selecció de Rol */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .role-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .role-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px -10px rgba(59, 130, 246, 0.5);
+        }
+
+        .role-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .role-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Simulador */
+        .simulator-card {
+            background: var(--card-bg);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-box h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            min-height: 4rem;
+        }
+
+        .answer-area {
+            margin-bottom: 2rem;
+        }
+
+        textarea {
+            width: 100%;
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            color: var(--text-main);
+            resize: none;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { background: var(--border); }
+
+        /* Consells */
+        .tips-container {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--accent);
+            border-radius: 0.5rem;
+        }
+
+        .tips-container h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Resultats */
+        .results-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .result-item {
+            background: var(--bg-color);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .result-item small {
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: 1rem; }
+            header h1 { font-size: 1.8rem; }
+            .simulator-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-briefcase"></i> Entrevistat.ai</h1>
+            <p>Domina la teva propera entrevista de treball amb pràctica real</p>
+        </header>
+
+        <!-- PANTALLA 1: Selecció d'Ofici -->
+        <div id="home-screen" class="screen active">
+            <h2 style="text-align: center; margin-bottom: 1rem;">Per a quin lloc de feina et prepares?</h2>
+            <div class="roles-grid">
+                <div class="role-card" onclick="startInterview('tecnologia')">
+                    <i class="fas fa-code"></i>
+                    <h3>Tecnologia</h3>
+                    <p>Programació, dades i sistemes</p>
+                </div>
+                <div class="role-card" onclick="startInterview('hostaleria')">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Hostaleria</h3>
+                    <p>Cambrers, cuina i recepció</p>
+                </div>
+                <div class="role-card" onclick="startInterview('vendes')">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Vendes i Atenció</h3>
+                    <p>Comerç, caixa i suport</p>
+                </div>
+                <div class="role-card" onclick="startInterview('administracio')">
+                    <i class="fas fa-file-invoice"></i>
+                    <h3>Administració</h3>
+                    <p>Gestió, oficina i RH</p>
+                </div>
+                <div class="role-card" onclick="startInterview('educacio')">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Educació</h3>
+                    <p>Professors, monitors i tutors</p>
+                </div>
+                <div class="role-card" onclick="startInterview('sanitat')">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Sanitat</h3>
+                    <p>Infermeria, auxiliars i cura</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA 2: Simulador -->
+        <div id="interview-screen" class="screen">
+            <div class="simulator-card">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                
+                <div id="question-container" class="question-box">
+                    <span id="question-number" style="color: var(--primary); font-weight: bold; text-transform: uppercase; font-size: 0.8rem;">Pregunta 1 de 5</span>
+                    <h2 id="question-text">Carregant pregunta...</h2>
+                    
+                    <div class="answer-area">
+                        <label for="user-answer" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">Escriu o pensa la teva resposta:</label>
+                        <textarea id="user-answer" rows="4" placeholder="Escriu aquí el que respondries..."></textarea>
+                    </div>
+
+                    <div id="tip-box" class="tips-container">
+                        <h4><i class="fas fa-lightbulb"></i> Consell de l'expert:</h4>
+                        <p id="tip-text">...</p>
+                    </div>
+                </div>
+
+                <div class="controls" style="margin-top: 2rem;">
+                    <button class="btn btn-outline" onclick="exitToHome()">
+                        <i class="fas fa-times"></i> Sortir
+                    </button>
+                    <button class="btn btn-primary" onclick="nextQuestion()">
+                        Següent <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA 3: Resultats -->
+        <div id="results-screen" class="screen">
+            <div class="simulator-card" style="text-align: center;">
+                <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <h2>Entrevista Completada!</h2>
+                <p>Has repassat les preguntes clau per a aquest perfil.</p>
+                
+                <div class="results-list" id="summary-list" style="text-align: left;">
+                    <!-- Les preguntes es llistaran aquí -->
+                </div>
+
+                <button class="btn btn-primary" style="margin: 2rem auto 0;" onclick="exitToHome()">
+                    Tornar a l'Inici
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Entrevistat.ai - L'eina definitiva per a la teva inserció laboral</p>
+        </footer>
+    </div>
+
+    <script>
+        const interviewData = {
+            tecnologia: [
+                { q: "Explica un projecte del qual estiguis orgullós i el teu rol tècnic.", t: "Enfoca't en les tecnologies usades i com vas resoldre problemes concrets." },
+                { q: "Com et mantens actualitzat amb les noves tecnologies?", t: "Esmenta blogs, cursos online o projectes personals que demostrin curiositat." },
+                { q: "Què faries si trobes un error crític a producció poc abans de marxar?", t: "Valoren la responsabilitat i la capacitat de treballar sota pressió." },
+                { q: "Prefereixes treballar sol o en equip (Agile/Scrum)?", t: "Destaca la comunicació i com el treball en equip millora el codi final." },
+                { q: "On et veus d'aquí a 3 anys en l'àmbit tecnològic?", t: "Parla de creixement en arquitectura, lideratge o especialització." }
+            ],
+            hostaleria: [
+                { q: "Com gestionaries un client que es queixa de la qualitat del menjar?", t: "L'empatia i la solució ràpida (canvi de plat, avís al cap) són clau." },
+                { q: "Tens experiència treballant en moments de molta afluència?", t: "Demostra que saps mantenir la calma i prioritzar tasques." },
+                { q: "Què significa per a tu un bon servei al client?", t: "Parla d'anticipació a les necessitats i amabilitat constant." },
+                { q: "Ets capaç de treballar amb horaris rotatius i festius?", t: "La flexibilitat és un dels punts més valorats en aquest sector." },
+                { q: "Com reaccionaries si un company comet un error greu a sala?", t: "S'ha de prioritzar el client i el treball en equip per sobre de la culpa." }
+            ],
+            vendes: [
+                { q: "Com t'aproparies a un client que sembla indecís?", t: "No siguis agressiu, ofereix ajuda de manera natural per detectar necessitats." },
+                { q: "Explica una situació on vas convèncer algú d'alguna cosa difícil.", t: "Valoren la teva capacitat de persuasió i l'ús d'arguments lògics." },
+                { q: "Com gestiones el rebuig o quan no assoleixes una venda?", t: "Demostra resiliència i capacitat d'aprendre del 'no'." },
+                { q: "Què saps dels nostres productes i per què t'agradaria vendre'ls?", t: "Demostra que has investigat l'empresa abans de venir." },
+                { q: "Com treballes per objectius de vendes?", t: "Parla de planificació, persistència i organització del temps." }
+            ],
+            administracio: [
+                { q: "Quines eines ofimàtiques domines millor (Excel, SAP, etc.)?", t: "Sigues específic amb el nivell i dona exemples de tasques realitzades." },
+                { q: "Com organitzes les teves tasques quan tens diverses prioritats?", t: "Esmenta eines de gestió o mètodes com llistes de prioritats." },
+                { q: "Com tractes amb informació confidencial?", t: "La discreció i la seguretat de les dades són fonamentals aquí." },
+                { q: "Has tingut experiència gestionant proveïdors o facturació?", t: "Destaca l'ordre i l'atenció als detalls per evitar errors econòmics." },
+                { q: "Com et descriuries treballant en entorns de molta burocràcia?", t: "Enfoca't en la paciència i el seguiment estricte dels processos." }
+            ],
+            educacio: [
+                { q: "Com motivaries un alumne que no té interès per la matèria?", t: "Parla d'aprenentatge actiu, jocs o relacionar la matèria amb els seus interessos." },
+                { q: "Com gestiones un conflicte entre dos alumnes a l'aula?", t: "La mediació, l'escolta activa i el respecte són els teus pilars." },
+                { q: "Quina és la teva metodologia d'ensenyament preferida?", t: "Esmenta si prefereixes mètodes tradicionals, Montessori, projectes, etc." },
+                { q: "Com t'adaptes a la diversitat a l'aula?", t: "Demostra sensibilitat cap a les diferents capacitats i ritmes d'aprenentatge." },
+                { q: "Com mantens la comunicació amb les famílies?", t: "La transparència i la col·laboració família-escola són essencials." }
+            ],
+            sanitat: [
+                { q: "Com reacciones davant d'una situació d'emergència?", t: "Capacitat de mantenir el cap fred i seguir els protocols de seguretat." },
+                { q: "Com gestiones el desgast emocional que implica aquesta feina?", t: "Parla de l'autocura i de la passió per ajudar els altres." },
+                { q: "Com t'assegures d'oferir un tracte digne i humà al pacient?", t: "L'empatia i la comunicació no verbal són tan importants com la tècnica." },
+                { q: "Com treballes en un equip multidisciplinari (metges, infermeres)?", t: "El respecte a la jerarquia i la coordinació salven vides." },
+                { q: "Com explicaries un procediment complex a un pacient espantat?", t: "Llenguatge planer, paciència i verificació que t'ha entès." }
+            ]
+        };
+
+        let currentRole = "";
+        let currentQuestionIndex = 0;
+        let userResponses = [];
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function startInterview(role) {
+            currentRole = role;
+            currentQuestionIndex = 0;
+            userResponses = [];
+            showScreen('interview-screen');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const questions = interviewData[currentRole];
+            const q = questions[currentQuestionIndex];
+            
+            document.getElementById('question-number').innerText = `Pregunta ${currentQuestionIndex + 1} de ${questions.length}`;
+            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('tip-text').innerText = q.t;
+            document.getElementById('user-answer').value = "";
+            
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+        }
+
+        function nextQuestion() {
+            const answer = document.getElementById('user-answer').value;
+            userResponses.push({
+                question: interviewData[currentRole][currentQuestionIndex].q,
+                answer: answer || "(Sense resposta escrita)"
+            });
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < interviewData[currentRole].length) {
+                loadQuestion();
+            } else {
+                finishInterview();
+            }
+        }
+
+        function finishInterview() {
+            const summaryList = document.getElementById('summary-list');
+            summaryList.innerHTML = "";
+            
+            userResponses.forEach((res, index) => {
+                const item = document.createElement('div');
+                item.className = 'result-item';
+                item.innerHTML = `
+                    <small>Pregunta ${index + 1}</small>
+                    <p><strong>${res.question}</strong></p>
+                    <p style="margin-top:0.5rem; color: #60a5fa;"><em>La teva nota: ${res.answer}</em></p>
+                `;
+                summaryList.appendChild(item);
+            });
+
+            document.getElementById('progress-fill').style.width = `100%`;
+            showScreen('results-screen');
+        }
+
+        function exitToHome() {
+            if (confirm("Segur que vols sortir? Perdràs el progrés actual.")) {
+                showScreen('home-screen');
+            }
+        }
+    </script>
+</body>
+</html>
